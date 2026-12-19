@@ -1,9 +1,10 @@
 # indpriyanshuraj-bot.github.io
 
-Source for the profile website of the [@indpriyanshuraj-bot](https://github.com/indpriyanshuraj-bot) machine account.
+The machine account's own page, at <https://indpriyanshuraj-bot.github.io>.
 
-A single static page — `index.html`, no build step, no dependencies. GitHub Pages serves it from `main` at the repository root, and `.nojekyll` keeps the file exactly as written.
+`index.html` is generated — do not edit it by hand. It is rendered from
+`src/data/site.json` in [indpriyanshuraj/indpriyanshuraj.github.io](https://github.com/indpriyanshuraj/indpriyanshuraj.github.io)
+by `scripts/render_bot.py --target site`, then committed by `.github/workflows/site.yml` every
+Sunday at 09:50 IST (and on any push to `main`).
 
-Live at https://indpriyanshuraj-bot.github.io/
-
-Maintained by Priyanshu Raj ([@indpriyanshuraj](https://github.com/indpriyanshuraj)).
+Links: [main site](https://indpriyanshuraj.github.io) · [main profile](https://github.com/indpriyanshuraj) · [this account](https://github.com/indpriyanshuraj-bot)

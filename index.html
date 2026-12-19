@@ -1,108 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>indpriyanshuraj-bot — machine account</title>
-<meta name="description" content="Machine account for automation on Priyanshu Raj's repositories.">
+<meta name="description" content="Machine account for automation on indpriyanshuraj's repositories: CI, dependency and release chores, pull-request review." />
+<meta name="theme-color" content="#0a0b0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0b0d'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%2322d3ee'/%3E%3C/svg%3E" />
 <style>
-	:root {
-		--bg: #0b0f14;
-		--panel: #121821;
-		--line: #232c38;
-		--text: #e7edf5;
-		--muted: #94a2b4;
-		--orange: #ff9c3e;
-		--green: #3cd65c;
-	}
-	* { box-sizing: border-box; }
-	body {
-		margin: 0;
-		min-height: 100vh;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 24px;
-		background: var(--bg);
-		color: var(--text);
-		font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	}
-	main { width: 100%; max-width: 640px; }
-	.card {
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 16px;
-		padding: 32px;
-	}
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 7px 10px;
-		border: 1px solid rgba(60, 214, 92, 0.35);
-		border-radius: 999px;
-		background: rgba(60, 214, 92, 0.08);
-		color: var(--green);
-		font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-	.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-	h1 { margin: 18px 0 8px; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
-	h1 span { color: var(--orange); }
-	.lede { margin: 0 0 28px; color: var(--muted); font-size: 17px; }
-	dl {
-		display: grid;
-		grid-template-columns: 120px 1fr;
-		gap: 14px 18px;
-		margin: 0 0 28px;
-		padding-top: 24px;
-		border-top: 1px solid var(--line);
-	}
-	dt { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
-	dd { margin: 0; }
-	a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
-	a:hover, a:focus-visible { color: var(--orange); border-color: var(--orange); }
-	.links { display: flex; flex-wrap: wrap; gap: 10px; }
-	.btn {
-		display: inline-block;
-		padding: 10px 16px;
-		border: 1px solid var(--line);
-		border-radius: 10px;
-		background: #0e141c;
-		font-size: 14px;
-	}
-	.btn.primary { border-color: rgba(255, 156, 62, 0.45); color: var(--orange); }
-	footer { margin-top: 22px; color: var(--muted); font-size: 13px; text-align: center; }
-	@media (max-width: 520px) {
-		.card { padding: 24px; }
-		dl { grid-template-columns: 1fr; gap: 4px; }
-		dd { margin-bottom: 14px; }
-	}
+  :root {
+    --bg: #0a0b0d; --surface: #12151a; --surface-2: #171b21;
+    --line: rgba(255,255,255,0.08); --text: #eceff3; --text-2: #b3bcc8;
+    --muted: #8b95a3; --dim: #616b78; --a: #22d3ee;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--a); }
+  :focus-visible { outline: 2px solid var(--a); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 28px; } }
+  header {
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--mono); white-space: nowrap; flex: 0 0 auto; }
+  .brand i { width: 8px; flex: 0 0 auto; height: 8px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 3px rgba(34,211,238,0.15); }
+  nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { font: 500 13px/1 var(--mono); color: var(--muted); padding: 9px 10px; border-radius: 8px; white-space: nowrap; }
+  nav a:hover { color: var(--text); background: var(--surface); }
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; padding-top: 34px; }
+  @media (min-width: 720px) { section { padding: 42px 0; } }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
+    font: 600 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--a);
+  }
+  .eyebrow::after { content: ""; flex: 1 1 40px; height: 1px; background: linear-gradient(90deg, rgba(34,211,238,0.32), transparent); }
+  h1 { margin: 0 0 10px; font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -0.025em; }
+  h2 { margin: 0 0 10px; font-size: clamp(19px, 4.6vw, 22px); letter-spacing: -0.02em; }
+  p { margin: 0 0 14px; }
+  .lede { color: var(--text-2); max-width: 62ch; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 15px; }
+  .stat .n { font: 650 clamp(21px, 6vw, 26px)/1.05 var(--mono); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+  .stat .k { margin-top: 7px; font: 500 10.5px/1.2 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); }
+  .stat.lead { border-color: rgba(34,211,238,0.3); background: linear-gradient(180deg, rgba(34,211,238,0.12), transparent 70%), var(--surface); }
+  .stat.lead .n { color: var(--a); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  @media (min-width: 720px) { .card { padding: 22px 24px; } }
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  ul.items li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 11px 0; border-top: 1px solid var(--line); }
+  @media (min-width: 640px) { ul.items li { grid-template-columns: 66px minmax(0, 1fr); gap: 12px; align-items: baseline; } }
+  .meta { display: block; font: 500 11.5px/1.5 var(--mono); color: var(--dim); }
+  @media (min-width: 640px) { .meta { display: inline; margin-left: 8px; } }
+  .tag {
+    display: inline-block; padding: 4px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.13);
+    background: #0e1013; color: var(--muted); font: 600 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .tag.commit { color: #6aa6ff; border-color: rgba(106,166,255,0.3); }
+  .tag.pr { color: #4ade80; border-color: rgba(74,222,128,0.3); }
+  .tag.issue { color: #f87171; border-color: rgba(248,113,113,0.3); }
+  .tag.review { color: #a78bfa; border-color: rgba(167,139,250,0.3); }
+  .social-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .social {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 9px 14px 9px 12px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.13); background: var(--surface);
+    color: var(--text-2); font: 500 13px/1 var(--mono);
+  }
+  .social:hover { color: var(--text); border-color: rgba(34,211,238,0.32); background: var(--surface-2); }
+  .social .ico { display: inline-flex; width: 18px; height: 18px; color: var(--a); }
+  .social .ico svg { width: 18px; height: 18px; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-family: var(--mono); }
+  tr:last-child td { border-bottom: 0; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--dim); font-size: 12px; font-family: var(--mono); }
 </style>
 </head>
 <body>
-<main>
-	<div class="card">
-		<span class="badge"><span class="dot" aria-hidden="true"></span>Machine account</span>
-		<h1>indpriyanshuraj<span>-bot</span></h1>
-		<p class="lede">Automation account for Priyanshu Raj's repositories. Not a person.</p>
-		<dl>
-			<dt>Owner</dt>
-			<dd>Priyanshu Raj — <a href="https://github.com/indpriyanshuraj">@indpriyanshuraj</a></dd>
-			<dt>Purpose</dt>
-			<dd>CI, dependency and release chores, pull request review</dd>
-			<dt>Scope</dt>
-			<dd>Only the repositories this account has been granted access to</dd>
-			<dt>Contact</dt>
-			<dd>None — reach the owner through his profile</dd>
-		</dl>
-		<div class="links">
-			<a class="btn primary" href="https://github.com/indpriyanshuraj">Main profile</a>
-			<a class="btn" href="https://github.com/indpriyanshuraj-bot?tab=repositories">Repositories</a>
-		</div>
-	</div>
-	<footer>Everything this account does is automated. <a href="https://github.com/indpriyanshuraj-bot/indpriyanshuraj-bot.github.io">Source</a></footer>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>indpriyanshuraj-bot</a>
+    <nav aria-label="Sections">
+      <a href="https://indpriyanshuraj.github.io">main site</a><a href="https://indpriyanshuraj.github.io/contributions/">log</a><a href="https://github.com/indpriyanshuraj">main profile</a><a href="https://github.com/indpriyanshuraj-bot">this profile</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <p class="eyebrow">Machine account</p>
+    <h1>indpriyanshuraj-bot</h1>
+    <p class="lede">
+      Automation for <a href="https://github.com/indpriyanshuraj">indpriyanshuraj</a>'s repositories: CI, dependency and release
+      chores, pull-request review. Not a person — it does not read or reply to messages.
+    </p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Last 12 months</p>
+    <div class="grid">
+      <div class="stat lead"><div class="n">240</div><div class="k">contributions</div></div>
+      <div class="stat"><div class="n">151</div><div class="k">commits</div></div>
+      <div class="stat"><div class="n">48</div><div class="k">pull requests</div></div>
+      <div class="stat"><div class="n">16</div><div class="k">reviews</div></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <table>
+        <tr><td>this week (2026-W51)</td><td>18</td></tr>
+        <tr><td>repositories touched</td><td>20</td></tr>
+        <tr><td>public repositories</td><td>11</td></tr>
+        <tr><td>account created</td><td>2026-11-03</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Recent activity</p>
+    <div class="card">
+      <ul class="items">
+        <li>
+          <span class="tag pr">pr</span>
+          <a href="https://github.com/indpriyanshuraj/indpriyanshuraj/pull/2">feat(profile): generated README with contribution cards and weekly refresh</a>
+          <span class="meta">2026-12-19 · indpriyanshuraj/indpriyanshuraj</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj/indpriyanshuraj/commit/db98f9f8bab32f3bc2baee9e66ca1ff77d4d6115">feat(profile): generated README with contribution cards and weekly refresh (#2)</a>
+          <span class="meta">2026-12-19 · indpriyanshuraj/indpriyanshuraj</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj/indpriyanshuraj.github.io/commit/2cb9cd0d3776cd3cbf41a6a4768e85179bbf9912">feat(profile): renderer for README cards and generic signed committer</a>
+          <span class="meta">2026-12-19 · indpriyanshuraj/indpriyanshuraj.github.io</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj/indpriyanshuraj.github.io/commit/01e6615ac3574213e37671f2d45de710e438ecc2">feat: contribution log site — data pipeline, Astro pages, weekly automation</a>
+          <span class="meta">2026-12-19 · indpriyanshuraj/indpriyanshuraj.github.io</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj/indpriyanshuraj.github.io/commit/18c6df8a3039bdf287083b935863934828d86d5a">chore: bootstrap repository</a>
+          <span class="meta">2026-12-19 · indpriyanshuraj/indpriyanshuraj.github.io</span>
+        </li>
+<li>
+          <span class="tag pr">pr</span>
+          <a href="https://github.com/indpriyanshuraj/BedrockTools/pull/2">chore(ci): update workflow dependencies to current versions</a>
+          <span class="meta">2026-12-18 · indpriyanshuraj/BedrockTools</span>
+        </li>
+<li>
+          <span class="tag pr">pr</span>
+          <a href="https://github.com/indpriyanshuraj/BedrockTools/pull/1">feat(fullbright): configurable brightness, adaptive day/night and overlay button</a>
+          <span class="meta">2026-12-18 · indpriyanshuraj/BedrockTools</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj-bot/NBT-test/commit/870926b5fcf2bf6bce384c08799cd14e1314965419c9e222ed1af0c4ea70256e">docs(agent): refresh the numbers and name what is left</a>
+          <span class="meta">2026-12-17 · indpriyanshuraj-bot/NBT-test</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj-bot/NBT-test/commit/230fe0f93b4dced4dd5daa27f1ece3802b470d62d30e6766ea5a6be0874a71f1">perf: bulk-skip scalar lists, and stop re-walking for keys and lengths</a>
+          <span class="meta">2026-12-17 · indpriyanshuraj-bot/NBT-test</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj-bot/NBT-test/commit/cd697d1b0b989a03811fef92d20e61527796aff424d051a173273e8e29e3ce86">docs(agent): refresh the status table with the measured numbers</a>
+          <span class="meta">2026-12-17 · indpriyanshuraj-bot/NBT-test</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj-bot/NBT-test/commit/182c06289737a142da84051c07f109eee42541ed34758735a179f9614725207a">feat: network varint dialect and a single-pass arena tree</a>
+          <span class="meta">2026-12-17 · indpriyanshuraj-bot/NBT-test</span>
+        </li>
+<li>
+          <span class="tag commit">commit</span>
+          <a href="https://github.com/indpriyanshuraj-bot/NBT-test/commit/30e15c19aef47d4535b634f09a7a2dbb6bed1f4594c89469c64ab62fee4fff07">test(core): fixture round-trip, truncation sweep, malformed input, zero-allocation</a>
+          <span class="meta">2026-12-17 · indpriyanshuraj-bot/NBT-test</span>
+        </li>
+      </ul>
+      <p style="margin:16px 0 0;font:500 13px/1 var(--mono)">
+        <a href="https://indpriyanshuraj.github.io/contributions/?source=indpriyanshuraj-bot">All 260 items in the log →</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Where to go</p>
+    <div class="social-row">
+      <a class="social" href="https://github.com/indpriyanshuraj"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="11" r="2.3"/><path d="M6 7.8v8.4"/><path d="M8.3 11h5.2a2.2 2.2 0 0 0 2.2-2.2V9"/></svg></span>GitHub</a>
+<a class="social" href="https://www.curseforge.com/members/indpriyanshuraj/projects"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2Z"/><path d="M12 12 4.5 7.2M12 12l7.5-4.8M12 12v9"/></svg></span>CurseForge</a>
+<a class="social" href="https://mcpedl.com/user/indpriyanshuraj/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="12" height="11" rx="2"/><path d="M15.5 12h5"/><path d="m18 9.2 2.8 2.8L18 14.8"/></svg></span>MCPEDL</a>
+<a class="social" href="mailto:indpriyanshuraj@zohomail.in"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.2 7.3 5.4a1.5 1.5 0 0 0 1.8 0l7.3-5.4"/></svg></span>Email</a>
+<a class="social" href="https://github.com/indpriyanshuraj-bot"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.6"/><circle cx="12" cy="3.4" r="1.2"/><path d="M9 13h.01M15 13h.01"/><path d="M9.5 16h5"/></svg></span>Bot account</a>
+<a class="social" href="https://indpriyanshuraj-bot.github.io/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9.2 6.8h.01"/><path d="m8.5 12.5 2 2-2 2M13 16.5h3"/></svg></span>Bot site</a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    generated 2026-12-19 · data from the GitHub API · rebuilt weekly ·
+    <a href="https://indpriyanshuraj.github.io/data/index.json">json</a>
+  </div>
+</footer>
 </body>
 </html>
