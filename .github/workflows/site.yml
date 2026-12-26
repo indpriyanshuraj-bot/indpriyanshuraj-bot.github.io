@@ -28,13 +28,14 @@ jobs:
         run: |
           python3 .site/scripts/render_bot.py --out . --target site --site-root .site
           python3 .site/scripts/render_robots.py --site bot --out robots.txt
+          python3 .site/scripts/render_sitemap.py --single https://indpriyanshuraj-bot.github.io/ --out sitemap.xml
 
       - name: Commit signed update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 .site/scripts/commit_files.py "$GITHUB_REPOSITORY" main \
-            "chore(site): weekly refresh from the contribution log" index.html robots.txt
+            "chore(site): weekly refresh from the contribution log" index.html robots.txt sitemap.xml
           # The renderer left local edits in the tree; the commit already went up
           # through the API, so drop the local copies and sync to the remote head.
           git fetch -q origin main

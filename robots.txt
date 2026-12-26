@@ -5,4 +5,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://indpriyanshuraj-bot.github.io/sitemap.xml
 Host: indpriyanshuraj-bot.github.io
