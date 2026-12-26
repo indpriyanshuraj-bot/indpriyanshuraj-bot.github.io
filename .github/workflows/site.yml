@@ -25,12 +25,14 @@ jobs:
           path: .site
 
       - name: Render this site from the shared data
-        run: python3 .site/scripts/render_bot.py --out . --target site --site-root .site
+        run: |
+          python3 .site/scripts/render_bot.py --out . --target site --site-root .site
+          python3 .site/scripts/render_robots.py --site bot --out robots.txt
 
       - name: Commit signed update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 .site/scripts/commit_files.py "$GITHUB_REPOSITORY" main \
-            "chore(site): weekly refresh from the contribution log" index.html
+            "chore(site): weekly refresh from the contribution log" index.html robots.txt
           git pull --ff-only origin main
